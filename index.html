@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭНЦО ФАВАРА - Легенда Сицилии</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* КОРИЧНЕВАЯ ЦВЕТОВАЯ ПАЛИТРА */
+        :root {
+            /* Темные оттенки коричневого */
+            --dark-brown: #2A1B0A;
+            --dark-brown-2: #3C2A1A;
+            --dark-brown-3: #5D4037;
+            
+            /* Средние оттенки */
+            --medium-brown: #795548;
+            --medium-brown-2: #8D6E63;
+            --medium-brown-3: #A1887F;
+            
+            /* Светлые оттенки */
+            --light-brown: #D7CCC8;
+            --light-brown-2: #EFEBE9;
+            --light-brown-3: #F5F1EE;
+            
+            /* Акцентные цвета */
+            --accent-gold: #D4AF37;
+            --accent-copper: #B87333;
+            --accent-bronze: #CD7F32;
+            --accent-dark: #1A1206;
+            
+            /* Текст */
+            --text-dark: #2C1810;
+            --text-medium: #5D4037;
+            --text-light: #8D6E63;
+            --text-very-light: #BCAAA4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--light-brown-3) 0%, var(--light-brown) 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        /* ЭФФЕКТ СТАРОЙ БУМАГИ */
+        .old-paper-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(210, 180, 140, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(139, 69, 19, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        
+        /* КОНТЕЙНЕР */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* НАВИГАЦИЯ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(42, 27, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(42, 27, 10, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-first {
+            color: var(--accent-gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo-second {
+            color: var(--light-brown-2);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--light-brown);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a.active {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.15);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        
+        /* ГЛАВНАЯ СТРАНИЦА */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, var(--dark-brown) 0%, var(--dark-brown-2) 100%),
+                url('https://images.unsplash.com/photo-1542640244-7e672d6cef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-blend-mode: overlay;
+            background-size: cover;
+            opacity: 0.9;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-text {
+            padding: 40px;
+            background: rgba(239, 235, 233, 0.95);
+            border-radius: 15px;
+            box-shadow: 
+                0 20px 40px rgba(42, 27, 10, 0.3),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-copper), var(--accent-bronze));
+        }
+        
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            color: var(--dark-brown);
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sub-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--medium-brown);
+            text-align: center;
+            display: block;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .highlight {
+            color: var(--accent-copper);
+            font-weight: 600;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-bronze));
+            color: var(--dark-brown);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(121, 85, 72, 0.2);
+            color: var(--medium-brown);
+            border: 2px solid var(--medium-brown);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(121, 85, 72, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .main-photo-frame {
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--light-brown-2), var(--light-brown-3));
+            border-radius: 10px;
+            box-shadow: 
+                0 25px 50px rgba(42, 27, 10, 0.4),
+                inset 0 0 0 20px rgba(212, 175, 55, 0.1);
+            overflow: hidden;
+        }
+        
+        .main-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            filter: sepia(0.3) contrast(1.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .main-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(42, 27, 10, 0.8);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .photo-label {
+            color: var(--accent-gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+        
+        .photo-corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--accent-gold);
+            z-index: 1;
+        }
+        
+        .photo-corner.tl {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .photo-corner.tr {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .photo-corner.bl {
+            bottom: 10px;
+            left: 10px;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .photo-corner.br {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        /* ГАЛЕРЕЯ */
+        #gallery {
+            padding: 120px 0 60px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--light-brown-2) 0%, var(--light-brown) 100%);
+        }
+        
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            color: var(--dark-brown);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-copper));
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 18px;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: rgba(139, 105, 20, 0.1);
+            border: 2px solid var(--medium-brown-2);
+            color: var(--text-medium);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(139, 105, 20, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-copper));
+            color: var(--dark-brown);
+            border-color: var(--accent-gold);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .gallery-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(42, 27, 10, 0.2);
+            transition: all 0.3s ease;
+            background: var(--light-brown-3);
+        }
+        
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(42, 27, 10, 0.3);
+        }
+        
+        .gallery-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(0.2);
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-card:hover img {
+            transform: scale(1.05);
+            filter: sepia(0);
+        }
+        
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(42, 27, 10, 0.9), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-card:hover .card-overlay {
+            transform: translateY(0);
+        }
+        
+        .overlay-content h3 {
+            color: var(--accent-gold);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .overlay-content p {
+            color: var(--light-brown);
+            font-size: 14px;
+        }
+        
+        .photo-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--dark-brown);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        /* ДОСЬЕ */
+        #dossier {
+            padding: 120px 0 60px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-brown) 0%, var(--dark-brown-2) 100%);
+            position: relative;
+        }
+        
+        .dossier-header-section {
+            background: rgba(26, 18, 6, 0.8);
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+        
+        .dossier-header-section .section-title {
+            color: var(--accent-gold);
+        }
+        
+        .dossier-header-section .section-subtitle {
+            color: var(--text-very-light);
+        }
+        
+        .dossier-container {
+            background: var(--light-brown-3);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(212, 175, 55, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dossier-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-copper), var(--accent-bronze));
+        }
+        
+        .top-stamps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stamp {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .stamp.red {
+            background: linear-gradient(135deg, #8B0000, #A52A2A);
+            color: var(--light-brown-2);
+            border: 2px solid #FF6B6B;
+        }
+        
+        .stamp.yellow {
+            background: linear-gradient(135deg, var(--accent-gold), #FFD700);
+            color: var(--dark-brown);
+            border: 2px solid var(--accent-gold);
+        }
+        
+        .stamp.green {
+            background: linear-gradient(135deg, #556B2F, #6B8E23);
+            color: var(--light-brown-2);
+            border: 2px solid #9ACD32;
+        }
+        
+        .dossier-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .dossier-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .dossier-left {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .photo-frame {
+            position: relative;
+            border: 15px solid var(--dark-brown);
+            border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232A1B0A" stroke="%23D4AF37" stroke-width="5"/></svg>') 15 stretch;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+            background: var(--dark-brown);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(0.4) contrast(1.1);
+        }
+        
+        .photo-meta {
+            background: rgba(42, 27, 10, 0.9);
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .photo-meta span {
+            color: var(--accent-gold);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .quick-info {
+            background: var(--light-brown-2);
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-gold);
+        }
+        
+        .quick-info h3 {
+            color: var(--dark-brown);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .info-item {
+            padding: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            color: var(--dark-brown);
+            font-weight: 600;
+        }
+        
+        .status-dead {
+            color: #8B0000;
+            font-weight: 700;
+        }
+        
+        .dossier-right {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .dossier-section {
+            background: var(--light-brown-2);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-gold);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dossier-section h3 {
+            color: var(--dark-brown);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .data-table {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .data-row {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--medium-brown-3);
+        }
+        
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            flex: 1;
+            color: var(--text-medium);
+            font-weight: 600;
+            min-width: 150px;
+        }
+        
+        .data-value {
+            flex: 2;
+            color: var(--dark-brown);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-gold), var(--accent-copper));
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: 3px solid var(--light-brown-2);
+        }
+        
+        .timeline-year {
+            color: var(--accent-gold);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content h4 {
+            color: var(--dark-brown);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .death .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(139, 0, 0, 0.05);
+            border-radius: 6px;
+            border-left: 3px solid #8B0000;
+        }
+        
+        .death .detail-item i {
+            color: #8B0000;
+            font-size: 18px;
+        }
+        
+        .death-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(139, 0, 0, 0.1);
+            border-radius: 6px;
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .death-note i {
+            color: #8B0000;
+            margin-top: 3px;
+        }
+        
+        .dossier-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid var(--accent-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-stamp {
+            background: var(--dark-brown);
+            color: var(--accent-gold);
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .classification {
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+        
+        .classified {
+            color: #8B0000;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        /* ФУТЕР */
+        .footer {
+            background: var(--dark-brown);
+            color: var(--light-brown);
+            padding: 60px 0 30px;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-copper));
+        }
+        
+        .footer-top {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-tagline {
+            color: var(--accent-gold);
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-nav a {
+            color: var(--light-brown);
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-nav a:hover {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .copyright {
+            color: var(--text-very-light);
+            font-size: 14px;
+        }
+        
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(42, 27, 10, 0.98);
+                padding: 30px;
+                transition: left 0.5s ease;
+                gap: 20px;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+            
+            .main-title {
+                font-size: 36px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 32px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .top-stamps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .dossier-footer {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* АНИМАЦИИ */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .page.active {
+            animation: fadeIn 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффект старой бумаги -->
+    <div class="old-paper-effect"></div>
+    
+    <!-- Фон для главной -->
+    <div class="hero-background" id="home-background"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <span class="logo-first">ЭНЦО</span>
+                <span class="logo-second">ФАВАРА</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home'); return false;" class="active">
+                    <i class="fas fa-home"></i> Главная
+                </a></li>
+                <li><a href="#" onclick="showPage('gallery'); return false;">
+                    <i class="fas fa-images"></i> Галерея
+                </a></li>
+                <li><a href="#" onclick="showPage('dossier'); return false;">
+                    <i class="fas fa-file-alt"></i> Досье
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- СТРАНИЦА: ГЛАВНАЯ -->
+    <section id="home" class="page active">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="main-title">ЭНЦО ФАВАРА</h1>
+                    <span class="sub-text">Гонщик • Переговорщик • Легенда</span>
+                    
+                    <p class="hero-description">
+                        <span class="highlight">Легенда Сицилии</span>, чьё имя стало символом эпохи. 
+                        Мастер скорости и стратегии, чья жизнь была полна опасностей и интриг.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">1907</div>
+                            <div class="stat-label">год смерти</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">20</div>
+                            <div class="stat-label">лет жизни</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">9</div>
+                            <div class="stat-label">преступлений</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('dossier'); return false;">
+                            <i class="fas fa-file-invoice"></i> Изучить досье
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('gallery'); return false;">
+                            <i class="fas fa-camera"></i> Смотреть галерею
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="main-photo-frame">
+                        <div class="photo-corner tl"></div>
+                        <div class="photo-corner tr"></div>
+                        <div class="photo-corner bl"></div>
+                        <div class="photo-corner br"></div>
+                        <img src="https://i.ytimg.com/vi/oxglA22jKUE/maxresdefault.jpg" alt="Энцо Фавара" class="main-photo">
+                        <div class="photo-overlay">
+                            <span class="photo-label">1906 • ПОСЛЕДНЕЕ ФОТО • СИЦИЛИЯ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- СТРАНИЦА: ГАЛЕРЕЯ -->
+    <section id="gallery" class="page">
+        <div class="container">
+            <h2 class="section-title">ФОТОГАЛЕРЕЯ</h2>
+            <p class="section-subtitle">Архивные фотографии и материалы</p>
+            
+            <div class="gallery-tabs">
+                <button class="tab-btn active" data-filter="all">Все фото</button>
+                <button class="tab-btn" data-filter="portrait">Портреты</button>
+                <button class="tab-btn" data-filter="action">Действие</button>
+                <button class="tab-btn" data-filter="locations">Локации</button>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Основное фото -->
+                <div class="gallery-card">
+                    <img src="https://i.ytimg.com/vi/oxglA22jKUE/maxresdefault.jpg" alt="Энцо Фавара">
+                    <div class="card-overlay">
+                        <div class="overlay-content">
+                            <h3>ОСНОВНОЙ ПОРТРЕТ</h3>
+                            <p>1906 год, последнее фото</p>
+                            <div class="photo-badge"><i class="fas fa-star"></i> Основное</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Гонки -->
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Гонки">
+                    <div class="card-overlay">
+                        <div class="overlay-content">
+                            <h3>ГОНКИ</h3>
+                            <p>Скорость как образ жизни</p>
+                            <div class="photo-badge"><i class="fas fa-tachometer-alt"></i> Экстрим</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Переговоры -->
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1551135049-8a33b2fb2d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Переговоры">
+                    <div class="card-overlay">
+                        <div class="overlay-content">
+                            <h3>ПЕРЕГОВОРЫ</h3>
+                            <p>Искусство дипломатии</p>
+                            <div class="photo-badge"><i class="fas fa-comments"></i> Дипломатия</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- СТРАНИЦА: ДОСЬЕ -->
+    <section id="dossier" class="page">
+        <div class="dossier-header-section">
+            <div class="container">
+                <h2 class="section-title">СЕКРЕТНОЕ ДОСЬЕ</h2>
+                <p class="section-subtitle">Рассекреченные материалы дела EF-1887</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="dossier-container">
+                <div class="top-stamps">
+                    <div class="stamp red">СОВЕРШЕННО СЕКРЕТНО</div>
+                    <div class="stamp yellow">УБИТ В 1907</div>
+                    <div class="stamp green">ДЕЛО ЗАКРЫТО</div>
+                </div>
+                
+                <div class="dossier-content">
+                    <div class="dossier-left">
+                        <div class="photo-frame">
+                            <img src="https://i.ytimg.com/vi/oxglA22jKUE/maxresdefault.jpg" alt="Фото из архива">
+                            <div class="photo-meta">
+                                <span><i class="fas fa-camera"></i> Последнее фото</span>
+                                <span><i class="fas fa-calendar"></i> 1906 год</span>
+                                <span><i class="fas fa-map-pin"></i> Сицилия</span>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-info">
+                            <h3><i class="fas fa-id-card"></i> КРАТКОЕ ДОСЬЕ</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">Кодовое имя</div>
+                                    <div class="info-value">EF-1887</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Статус</div>
+                                    <div class="info-value status-dead">УМЕР</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Возраст</div>
+                                    <div class="info-value">20 лет</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Клан</div>
+                                    <div class="info-value">Торризи</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dossier-right">
+                        <div class="dossier-section">
+                            <h3><i class="fas fa-user"></i> ЛИЧНЫЕ ДАННЫЕ</h3>
+                            <div class="data-table">
+                                <div class="data-row">
+                                    <div class="data-label">Полное имя</div>
+                                    <div class="data-value">Энцо Фавара</div>
+                                </div>
+                                <div class="data-row">
+                                    <div class="data-label">Дата рождения</div>
+                                    <div class="data-value">1887</div>
+                                </div>
+                                <div class="data-row">
+                                    <div class="data-label">Место рождения</div>
+                                    <div class="data-value">Сицилия, Королевство Италия</div>
+                                </div>
+                                <div class="data-row">
+                                    <div class="data-label">Род деятельности</div>
+                                    <div class="data-value">Солдат клана Торризи</div>
+                                </div>
+                                <div class="data-row">
+                                    <div class="data-label">Актер</div>
+                                    <div class="data-value">Риккардо Скамарчо</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dossier-section">
+                            <h3><i class="fas fa-gavel"></i> КРИМИНАЛЬНАЯ ДЕЯТЕЛЬНОСТЬ</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-year">1902</div>
+                                    <div class="timeline-content">
+                                        <h4>Побег с каторжных работ</h4>
+                                        <p>Совершил побег, осужден заочно</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-year">1903</div>
+                                    <div class="timeline-content">
+                                        <h4>Нападение на Иль Мерло</h4>
+                                        <p>Оставил шрам на лице босса</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-year">1904</div>
+                                    <div class="timeline-content">
+                                        <h4>Убийства и контрабанда</h4>
+                                        <p>Три члена клана Спадаро, незаконный оборот товаров</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dossier-section death">
+                            <h3><i class="fas fa-skull-crossbones"></i> ОБСТОЯТЕЛЬСТВА СМЕРТИ</h3>
+                            <div class="death-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar-times"></i>
+                                    <div>
+                                        <strong>Дата:</strong> 1907 год
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                    <div>
+                                        <strong>Место:</strong> Заброшенная ферма, Оммира-бэн
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-user-friends"></i>
+                                    <div>
+                                        <strong>Причина:</strong> Манипуляция кланами Торризи ↔ Спадаро
+                                    </div>
+                                </div>
+                                <p class="death-note">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Энцо стал жертвой сложной интриги между враждующими кланами. 
+                                    Обе стороны использовали его в своих целях, что привело к трагическому финалу.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dossier-footer">
+                    <div class="footer-stamp">
+                        <i class="fas fa-archive"></i>
+                        АРХИВИРОВАНО 15.12.1907
+                    </div>
+                    <div class="classification">
+                        КЛАССИФИКАЦИЯ: <span class="classified">СЕКРЕТНО</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <span class="logo-first">ЭНЦО</span>
+                    <span class="logo-second">ФАВАРА</span>
+                </div>
+                <p class="footer-tagline">Легенда скорости и дипломатии</p>
+                
+                <div class="footer-nav">
+                    <a href="#" onclick="showPage('home'); return false;"><i class="fas fa-home"></i> Главная</a>
+                    <a href="#" onclick="showPage('gallery'); return false;"><i class="fas fa-images"></i> Галерея</a>
+                    <a href="#" onclick="showPage('dossier'); return false;"><i class="fas fa-file-alt"></i> Досье</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © 2023 Энцо Фавара. Исторический персонаж. Все права защищены.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Базовая JavaScript логика
+        document.addEventListener('DOMContentLoaded', function() {
+            // Переключение страниц
+            function showPage(pageId) {
+                // Скрыть все страницы
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Показать выбранную страницу
+                const page = document.getElementById(pageId);
+                page.classList.add('active');
+                
+                // Обновить активные ссылки
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                const activeLink = document.querySelector(`.nav-links a[onclick*="${pageId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+                
+                // Закрыть мобильное меню
+                document.getElementById('navLinks').classList.remove('active');
+                
+                // Прокрутка вверх
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            // Мобильное меню
+            document.getElementById('navToggle').addEventListener('click', function() {
+                document.getElementById('navLinks').classList.toggle('active');
+            });
+            
+            // Фильтрация галереи
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const galleryCards = document.querySelectorAll('.gallery-card');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.dataset.filter;
+                    
+                    // Обновить активную кнопку
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Фильтровать карточки
+                    galleryCards.forEach(card => {
+                        if (filter === 'all' || card.classList.contains(filter)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Анимация чисел на главной
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 30);
+            });
+        });
+    </script>
+</body>
+</html>
